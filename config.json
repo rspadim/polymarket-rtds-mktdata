@@ -1,0 +1,65 @@
+{
+  "output_dir": "data",
+  "log_dir": "logs",
+  "log_level": "INFO",
+  "ws_url": "wss://ws-live-data.polymarket.com",
+  "ws_headers": {},
+  "debug": false,
+  "idle_timeout_seconds": 30,
+  "ws_idle_timeouts": {
+    "2": 5,
+    "4": 5,
+    "5": 5,
+    "6": 5
+  },
+  "reconnect_seconds": 1,
+  "max_open_files": 1024,
+  // Flush buffer to kernel every 100 messages (or fsync_interval_seconds, whichever comes first)
+  "flush_interval_messages": 100,
+  // Sync to disk every 10 seconds
+  "fsync_interval_seconds": 10.0,
+  // File buffering size in bytes (0 = unbuffered, 1 = line buffering, >1 = buffer size in bytes)
+  "file_buffering_size": 65536,
+  // Send PING message to websocket every N seconds
+  "ping_interval_seconds": 15.0,
+  "subscribe_messages": [
+    [
+      {"action": "subscribe","subscriptions": [{"topic": "comments","type": "*"}]}
+    ],
+    [
+      {"action": "subscribe","subscriptions": [{"topic": "activity","type": "*"}]}
+    ],
+    [
+      {"action": "subscribe","subscriptions": [{"topic": "rfq","type": "*"}]}
+    ],
+    [
+      {"action": "subscribe","subscriptions": [{"topic": "crypto_prices","type": "*","filters":""}]}
+    ],
+    [
+      {"action": "subscribe","subscriptions": [{"topic": "crypto_prices_chainlink","type": "*","filters":""}]}
+    ],
+    [
+      {"action": "subscribe","subscriptions": [{"topic": "equity_prices","type": "*","filters":""}]}
+    ],
+#    [
+#      {"action": "subscribe","subscriptions": [{"topic": "clob_market","type": "*", "filters": "[0xxxxxxxxxxxxxxxxxxxxxxx]"}]}
+#    ]
+    [
+      {"action": "subscribe","subscriptions": [{"topic": "clob_user","type": "*","clob_auth":{"key":"xxxxxxxxxxxxxxxxxx", "secret":"xxxxxx=", "passphrase":"xxxxxxxxxxxxxx"}}]}
+    ],
+  ],
+  "filter": {
+    "root_message":            {"*": ["connection_id"]},
+    "activity":                {"orders_matched": ["icon", "profileImage"],
+                                "trades": ["icon", "profileImage"]},
+    "crypto_prices":           {"*": ["symbol"]},
+    "crypto_prices_chainlink": {"*": ["symbol"]},
+    "equity_prices":           {"*": ["symbol"]}
+  },
+  "filename": {
+    "activity": "conditionId",
+    "crypto_prices": "payload.symbol",
+    "crypto_prices_chainlink": "payload.symbol",
+    "equity_prices": "payload.symbol"
+  }
+}
